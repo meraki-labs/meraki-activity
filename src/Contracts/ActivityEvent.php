@@ -2,7 +2,6 @@
 
 namespace Meraki\Activity\Contracts;
 
-
 interface ActivityEvent
 {
     public function actor(): ?object;
@@ -11,7 +10,5 @@ interface ActivityEvent
 
     public function action(): string;
 
-    public function description(): ?string;
-
-    public function meta(): array;
+    public function payload(): array;
 }

@@ -14,14 +14,15 @@ return new class extends Migration {
             $table->unsignedBigInteger('actor_id')->nullable();
             $table->string('subject_type')->nullable();
             $table->unsignedBigInteger('subject_id')->nullable();
-            $table->string('description')->nullable();
-            $table->json('meta')->nullable();
-            $table->string('ip_address')->nullable();
+            $table->json('payload')->nullable();
+            $table->string('ip_address', 45)->nullable();
             $table->text('user_agent')->nullable();
-            $table->timestamps();
-            $table->index(['actor_type', 'actor_id']);
-            $table->index(['subject_type', 'subject_id']);
-            $table->index('action');
+            $table->timestamp('created_at')->nullable();
+
+            $table->index(['actor_type', 'actor_id'], 'idx_actor');
+            $table->index(['subject_type', 'subject_id'], 'idx_subject');
+            $table->index('action', 'idx_action');
+            $table->index('created_at', 'idx_created');
         });
     }
 

@@ -1,7 +1,6 @@
 {
-  "name": "merakilab/meraki-activity",
-  "description": "The activity package to manage action logs of user",
-  "version": "dev-main",
+  "name": "merakilabs/meraki-activity",
+  "description": "Activity logging package for the Meraki ecosystem",
   "type": "library",
   "license": "MIT",
   "autoload": {

@@ -22,6 +22,8 @@ class ActivityServiceProvider extends ServiceProvider
         $this->mergeConfigFrom(__DIR__.'/../config/meraki-activity.php', 'meraki-activity');
 
         $this->app->singleton(ActivityLogger::class, ActivityManager::class);
+
+        (new ActivityPlugin())->register($this->app);
     }
 
     public function boot(): void
@@ -44,5 +46,7 @@ class ActivityServiceProvider extends ServiceProvider
         );
 
         $this->app['events']->listen(ActivityEvent::class, LogActivityEventListener::class);
+
+        (new ActivityPlugin())->boot($this->app);
     }
 }

@@ -1,0 +1,9 @@
+{
+  "id": "meraki-activity",
+  "name": "Meraki Activity",
+  "version": "1.0.0",
+  "description": "Activity logging plugin for the Meraki ecosystem",
+  "provider": "Meraki\\Activity\\ActivityServiceProvider",
+  "config": "meraki-activity",
+  "requires": []
+}

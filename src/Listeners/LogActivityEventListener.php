@@ -5,16 +5,15 @@ namespace Meraki\Activity\Listeners;
 use Meraki\Activity\Contracts\ActivityEvent;
 use Meraki\Activity\Facades\Activity;
 
-class LogActivityListener
+class LogActivityEventListener
 {
     public function handle(ActivityEvent $event): void
     {
         Activity::log(
             $event->action(),
-            $event->actor(),
-            $event->subject(),
-            $event->description(),
-            $event->meta()
+            actor:   $event->actor(),
+            subject: $event->subject(),
+            payload: $event->payload(),
         );
     }
 }

@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class ActivityLog extends Model
 {
-    protected $table;
+    public $timestamps = false;
 
     protected $fillable = [
         'action',
@@ -14,19 +14,14 @@ class ActivityLog extends Model
         'actor_id',
         'subject_type',
         'subject_id',
-        'description',
-        'meta',
+        'payload',
         'ip_address',
         'user_agent',
+        'created_at',
     ];
 
     protected $casts = [
-        'meta' => 'array',
+        'payload'    => 'array',
+        'created_at' => 'datetime',
     ];
-
-    public function __construct(array $attributes = [])
-    {
-        parent::__construct($attributes);
-        $this->table = config('meraki-activity.table', 'activity_logs');
-    }
 }

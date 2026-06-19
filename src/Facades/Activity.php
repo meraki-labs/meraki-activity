@@ -3,7 +3,7 @@
 namespace Meraki\Activity\Facades;
 
 use Illuminate\Support\Facades\Facade;
-use \Meraki\Activity\Contracts\ActivityLogger;
+use Meraki\Activity\Contracts\ActivityLogger;
 
 class Activity extends Facade
 {

@@ -1,8 +1,8 @@
 <?php
 
 return [
-    'enabled' => true,
-    'table' => 'activity_logs',
-    'record_ip' => true,
-    'record_user_agent' => true
+    'enabled'           => env('ACTIVITY_ENABLED', true),
+    'table'             => 'activity_logs',
+    'record_ip'         => env('ACTIVITY_RECORD_IP', true),
+    'record_user_agent' => env('ACTIVITY_RECORD_UA', true),
 ];

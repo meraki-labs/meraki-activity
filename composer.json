@@ -1,5 +1,5 @@
 {
-  "name": "merakilabs/meraki-activity",
+  "name": "merakilab/meraki-activity",
   "description": "Activity logging package for the Meraki ecosystem",
   "type": "library",
   "license": "MIT",
